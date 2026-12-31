@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetMind – Real-Time Meeting Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237cc414'/><path d='M7 23V10l9 8 9-8v13' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+</head>
+<body>
+<header>
+  <div class="bar-inner">
+    <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V7l8 7 8-7v11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>MeetMind</b><small>AI</small></a>
+    <nav><a href="#how">How it works</a><a href="#features">Features</a><a href="#app">Workspace</a></nav>
+    <div class="nav-end"><div class="status"><span id="dot"></span><span id="status">Ready</span><strong id="timer">00:00</strong></div><a class="btn primary" href="#app">New meeting</a></div>
+  </div>
+</header>
+
+<section class="hero wrap" id="top">
+  <div>
+    <span class="pill">Real-Time Meeting Intelligence</span>
+    <h1>Long meeting?<br><span>Never miss an action item.</span></h1>
+    <p class="lead">MeetMind transcribes your meeting live and picks out tasks, decisions, questions and risks while people are still talking.</p>
+    <div class="cta"><a class="btn primary big" href="#app">Start a meeting — free</a><a class="btn big" href="#how">See how it works</a></div>
+    <div class="facts"><div><b>Live</b><span>Transcription</span></div><div><b>4</b><span>Insight types</span></div><div><b>₹0</b><span>Without AI summary</span></div></div>
+  </div>
+  <div class="card preview" aria-label="Sample meeting preview">
+    <div class="preview-head"><b>● SAMPLE MEETING</b><span class="pill">Launch review</span></div>
+    <div class="quote"><small>Rahul</small>I will fix the payment bug by Friday.</div>
+    <div class="quote"><small>Anita</small>We decided to launch the app in January.</div>
+    <div class="pair"><div><small>ACTION ITEM</small><b>Fix payment bug</b><span>Rahul · by Friday</span></div><div><small>DECISION</small><b>Launch in January</b><span>Noted from Anita</span></div></div>
+  </div>
+</section>
+
+<section class="band wrap" id="how"><p class="eyebrow">Simple process</p><h2 class="title">From conversation to notes in 4 steps</h2><div class="cards four"><article class="card step"><em>01</em><h3>Start listening</h3><p>Allow the microphone and pick who is speaking.</p></article><article class="card step"><em>02</em><h3>Watch it transcribe</h3><p>Words appear on screen as your meeting happens.</p></article><article class="card step"><em>03</em><h3>Catch what matters</h3><p>Action items, decisions, questions and risks are flagged.</p></article><article class="card step"><em>04</em><h3>Share the notes</h3><p>Export Markdown notes, or generate an optional AI summary.</p></article></div></section>
+<section class="band wrap" id="features"><p class="eyebrow">Built for real work</p><h2 class="title">Useful in every kind of meeting</h2><div class="cards three"><article class="card step"><h3>Team stand-ups</h3><p>Keep track of blockers and who is doing what next.</p></article><article class="card step"><h3>Client calls</h3><p>Note agreed points and follow-ups while you stay in the conversation.</p></article><article class="card step"><h3>Project reviews</h3><p>Collect decisions, open questions and risks in one place.</p></article></div></section>
+
+<main class="wrap" id="app">
+  <p class="eyebrow">Workspace</p><h2 class="title">Run your meeting</h2>
+  <div id="notice" class="notice" role="alert" hidden></div>
+
+  <section class="toolbar card">
+    <div class="group">
+      <button id="start" class="primary">Start listening</button>
+      <button id="stop" disabled>Stop</button>
+    </div>
+    <label>Language
+      <select id="lang">
+        <option value="en-IN">English (India)</option>
+        <option value="en-US">English (US)</option>
+        <option value="en-GB">English (UK)</option>
+        <option value="hi-IN">Hindi</option>
+      </select>
+    </label>
+    <label>Speaking now <select id="speaker"></select></label>
+    <button id="addSpeaker">Add speaker</button>
+    <span class="spacer"></span>
+    <div class="group">
+      <button id="demo">Load demo</button>
+      <button id="export">Export notes</button>
+      <button id="clear" class="danger">Clear</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="card stat"><span>Words spoken</span><b id="sWords">0</b></div>
+    <div class="card stat"><span>Action items</span><b id="sActions">0</b></div>
+    <div class="card stat"><span>Decisions</span><b id="sDecisions">0</b></div>
+    <div class="card stat"><span>Questions</span><b id="sQuestions">0</b></div>
+  </section>
+
+  <div class="grid">
+    <div class="side">
+      <section class="card transcript-card">
+        <h2>Live transcript</h2>
+        <div id="transcript" aria-live="polite" data-empty="Press “Start listening”, or load the demo to see how it works."></div>
+        <p id="interim"></p>
+        <form id="manual">
+          <input id="manualText" placeholder="Type a line and press Enter" autocomplete="off">
+          <button>Add</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>AI summary</h2>
+        <div class="ai-row">
+          <input id="code" type="password" placeholder="Access code" autocomplete="off">
+          <button id="summarize" class="primary">Generate summary</button>
+        </div>
+        <div id="summary"></div>
+      </section>
+    </div>
+
+    <div class="side">
+      <section class="card accent-blue"><h2>Action items</h2><ul id="actions"></ul></section>
+      <section class="card accent-green"><h2>Decisions</h2><ul id="decisions"></ul></section>
+      <section class="card accent-violet"><h2>Open questions</h2><ul id="questions"></ul></section>
+      <section class="card accent-amber"><h2>Risks &amp; blockers</h2><ul id="risks"></ul></section>
+      <section class="card"><h2>Keywords</h2><div id="keywords" class="chips"></div></section>
+      <section class="card"><h2>Talk share</h2><div id="share"></div></section>
+    </div>
+  </div>
+  <p class="privacy">Tell everyone before you record. Your browser's speech service may send audio to its provider (for example, Google in Chrome). Notes are saved in this browser only. AI summary sends the transcript to Anthropic.</p>
+</main>
+
+<section class="band closing"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V7l8 7 8-7v11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 class="title">Your next meeting is one click away.</h2><p class="lead">No sign-up. Open the page, allow the microphone and start.</p><a class="btn primary big" href="#app">Start your meeting</a></section>
+<footer><div class="wrap"><span>MeetMind © 2026</span><span>Tell everyone before you record</span></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
